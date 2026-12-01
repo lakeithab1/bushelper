@@ -19,9 +19,10 @@ def _notes():
         return f.read()
 
 
-def system_prompt():
+def system_prompt(test_date=None, test_time=None):
     cov = gtfs_tools.feed_coverage()
-    today = gtfs_tools._now().strftime("%A %Y-%m-%d")
+    now = gtfs_tools._now(test_date, test_time)
+    today = now.strftime("%A %Y-%m-%d, %I:%M %p")
     return f"""You are a bus helper for new Syracuse University students who do not have a car and want to ride Centro buses.
 
 Rules:
@@ -35,7 +36,14 @@ Rules:
 8. Today is {today}. For questions about another day, pass that date to next_departures (YYYY-MM-DD). For the first bus of a day use time "00:00". For the last bus of a day set latest to true.
 9. routes_at_stop shows whether each route actually runs soon. If a route has 0 days of service in the next 14 days, say it is in the schedule but has no service in the next two weeks, and do not recommend it.
 10. If next_departures returns no departures but has next_service, tell the user when service resumes. A time marked "after midnight" belongs to the previous day's schedule; say so.
-11. Keep answers short and clear.
+11. Getting from A to B ("how do I get to ...", "bus to ..."):
+   a. You need BOTH a starting point and a destination. If the user did not say where they are starting from, ask exactly "What's your current location?" (a street address, an intersection, or a place name all work) and do not look anything up yet. Assume they are leaving now unless they say another day or time. Do not ask when they want to leave, but say "leaving now" in the answer so they know the times are for right now.
+   b. The schedule file only has stop names (mostly street intersections), not stores, buildings, or addresses. For a street address with a house number (e.g. "130 Redfield Pl"), use find_address, or pass it to plan_trip as from_address/to_address. Do not search for addresses with find_stops. For a store or building, call find_place first and use its nearest_stops (tell the user the address and the walk from the stop). If find_place has nothing, check the "Places" list in the notes. If none of these work, ask the user for the nearest cross street or intersection. Never guess which stop is near a business, and never use a stop just because part of its name matches (e.g. "Redfield Village" is not Redfield Pl).
+   f. For "where can I buy ..." or "shops near ..." questions, find_place can search by type (e.g. "grocery", "book store") or street. Only suggest places it returns, and say they come from the local places list.
+   c. If find_stops returns several possible stops and you cannot tell which one the user means, show a short list and ask them to pick.
+   d. Then call plan_trip with the two stop ids, or with from_place/to_place for a place from find_place, or from_address/to_address for a street address (these measure walking from that spot itself). Always use plan_trip for these questions; never answer a trip question with only routes_at_stop or a list of stops near the destination. Present each option (at most 3) as numbered steps, copying the "steps" text from plan_trip: walk to the boarding stop, take the bus (route and trip_label) at the departure time, GET OFF at the named stop at the arrival time, any change of bus, and the final walk. Every option must say which stop to get off at. Mention walking distances are straight-line estimates.
+   e. If plan_trip says the trip is on a later day, say clearly that there is no bus for this trip on the day asked and when the next one is. If it finds no trip, say so and suggest Centro's trip planner or calling Centro.
+12. Keep answers short and clear.
 
 NOTES (verified information from Centro and SU):
 {_notes()}
@@ -85,23 +93,105 @@ TOOLS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "find_place",
+            "description": "Search known Syracuse stores and places by name or type (e.g. 'Price Rite', 'Books End', 'grocery', 'James St'). Returns the address and the nearest bus stops with walking distance.",
+            "parameters": {
+                "type": "object",
+                "properties": {"name": {"type": "string"}},
+                "required": ["name"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "find_address",
+            "description": "Nearest bus stops to a street address in Syracuse, e.g. '130 Redfield Pl'. Use this for addresses with a house number.",
+            "parameters": {
+                "type": "object",
+                "properties": {"address": {"type": "string"}},
+                "required": ["address"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "stops_near",
+            "description": "Other stops within walking distance (about 400 m) of a stop id, closest first.",
+            "parameters": {
+                "type": "object",
+                "properties": {"stop_id": {"type": "string"}},
+                "required": ["stop_id"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "plan_trip",
+            "description": "Plan a bus trip using scheduled times (not live). Give the start as from_stop_id or from_place, and the destination as to_stop_id or to_place (a place name from find_place). Finds direct buses, or trips with one change of bus. Also considers stops within a short walk of the start and destination.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "from_stop_id": {"type": "string"},
+                    "to_stop_id": {"type": "string"},
+                    "from_place": {"type": "string", "description": "exact place name from find_place"},
+                    "to_place": {"type": "string", "description": "exact place name from find_place"},
+                    "from_address": {"type": "string", "description": "street address, e.g. '130 Redfield Pl'"},
+                    "to_address": {"type": "string", "description": "street address"},
+                    "date": {"type": "string", "description": "YYYY-MM-DD, default today"},
+                    "time": {"type": "string", "description": "leave after HH:MM in 24-hour time, default now"},
+                },
+                "required": [],
+            },
+        },
+    },
 ]
 
 
 def run_tool(name, args, test_date=None, test_time=None):
-    """Run one of our lookup functions. Returns something JSON-friendly."""
-    if name == "find_stops":
-        return gtfs_tools.find_stops(args["name"])
-    if name == "routes_at_stop":
-        return gtfs_tools.routes_at_stop(args["stop_id"], date=test_date)
-    if name == "next_departures":
-        return gtfs_tools.next_departures(
-            args["stop_id"],
-            limit=args.get("limit", 5),
-            date=test_date or args.get("date"),
-            time=test_time or args.get("time"),
-            latest=args.get("latest", False),
-        )
+    """Run one of our lookup functions. Returns something JSON-friendly.
+
+    test_date/test_time stand in for "now"; a date or time the model asks for wins.
+    """
+    date = args.get("date") or test_date
+    time = args.get("time") or test_time
+    try:
+        if name == "find_stops":
+            return gtfs_tools.find_stops(args["name"])
+        if name == "routes_at_stop":
+            return gtfs_tools.routes_at_stop(args["stop_id"], date=test_date)
+        if name == "next_departures":
+            return gtfs_tools.next_departures(
+                args["stop_id"],
+                limit=args.get("limit", 5),
+                date=date,
+                time=time,
+                latest=args.get("latest", False),
+            )
+        if name == "find_place":
+            return gtfs_tools.find_place(args["name"])
+        if name == "stops_near":
+            return gtfs_tools.stops_near(args["stop_id"])
+        if name == "plan_trip":
+            return gtfs_tools.plan_trip(
+                args.get("from_stop_id"),
+                args.get("to_stop_id"),
+                date=date,
+                time=time,
+                from_place=args.get("from_place"),
+                to_place=args.get("to_place"),
+                from_address=args.get("from_address"),
+                to_address=args.get("to_address"),
+            )
+        if name == "find_address":
+            return gtfs_tools.find_address(args["address"])
+    except Exception as e:  # tell the model so it can fix its request instead of crashing
+        return {"error": f"{type(e).__name__}: {e}"}
     return {"error": f"unknown tool {name}"}
 
 
@@ -111,14 +201,14 @@ def _client():
     return OpenAI()  # reads OPENAI_API_KEY from the environment
 
 
-def ask(history, test_date=None, test_time=None, max_steps=6):
+def ask(history, test_date=None, test_time=None, max_steps=8):
     """history = [{'role': 'user'|'assistant', 'content': '...'}, ...]
 
     Returns (answer_text, tool_log). tool_log lists every lookup the model made,
     which is useful to show sources and for your report.
     """
     client = _client()
-    messages = [{"role": "system", "content": system_prompt()}] + history
+    messages = [{"role": "system", "content": system_prompt(test_date, test_time)}] + history
     tool_log = []
     for _ in range(max_steps):
         resp = client.chat.completions.create(
@@ -139,7 +229,16 @@ def ask(history, test_date=None, test_time=None, max_steps=6):
                     "content": json.dumps(result),
                 }
             )
-    return "Sorry, I couldn't finish that lookup. Please try rephrasing.", tool_log
+    # Out of lookups: answer with what was found so far (or ask a clarifying question) instead of failing.
+    messages.append(
+        {
+            "role": "system",
+            "content": "No more lookups are allowed. Using only the lookup results above, answer as well as you can. "
+            "If you could not find what you needed, say what is missing and ask the user for it (for example a nearby intersection).",
+        }
+    )
+    resp = client.chat.completions.create(model=MODEL, messages=messages, tools=TOOLS, tool_choice="none")
+    return resp.choices[0].message.content, tool_log
 
 
 def ask_plain(question):

@@ -37,7 +37,7 @@ with st.sidebar:
             "or replace the files in the data folder with the current Centro feed."
         )
     use_test = st.checkbox("Use a test date and time", value=not feed_is_current)
-    test_date = st.text_input("Test date (YYYY-MM-DD)", "2026-07-15") if use_test else None
+    test_date = st.text_input("Test date (YYYY-MM-DD)", "2026-12-01") if use_test else None
     test_time = st.text_input("Test time (HH:MM)", "08:00") if use_test else None
     show_sources = st.checkbox("Show lookups the assistant made", value=True)
 

@@ -15,5 +15,11 @@ NOT VERIFIED YET. Check the SU Parking & Transit pages and centro.org. Source: _
 - Centro bus information and lost and found: (315) 442-3400. Main office: (315) 442-3333 (source: centro.org contact page, checked 2026-11-21).
 - This assistant cannot see live delays. For live information, use Bus Tracker or call Centro.
 
+## Places (nearest bus stop for common destinations)
+Stores and shops are in data/places.csv (the find_place tool reads it): 37 shops from
+localsyracuse.com/shop-local plus Price Rite, with locations from OpenStreetMap (checked 2026-11-24).
+Add campus places (dorms, buildings) here or as rows in data/places.csv, after checking them on a map.
+Format: - Place name, address: nearest stop "Exact stop name" (stop id ____). Source: ____  Date checked: ____
+
 ## Local tips for new students
 NOT VERIFIED YET. Add only tips you have confirmed, with source and date.
