@@ -19,9 +19,9 @@ except Exception:
 
 MAX_QUESTIONS = 25  # per browser session, to keep API costs in check
 
-st.set_page_config(page_title="Syracuse bus helper", page_icon=None)
-st.title("Syracuse bus helper (class prototype)")
-st.caption("Answers come from Centro's scheduled data and verified notes. Not live arrivals.")
+st.set_page_config(page_title="Syracuse Bus Helper", page_icon="🚌")
+st.title("🚌 Syracuse Bus Helper")
+st.caption("Ride Centro like a local 🎓 Answers come from Centro's scheduled data and verified notes, not live arrivals.")
 
 cov = gtfs_tools.feed_coverage()
 today = datetime.now(gtfs_tools.TZ).strftime("%Y%m%d")
