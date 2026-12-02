@@ -161,6 +161,16 @@ def find_stops(name, limit=15):
     """Search stops by part of their name, e.g. 'Marshall' or 'Destiny'."""
     stops = _load()["stops"]
     hits = stops[stops["stop_name"].str.contains(name, case=False, na=False, regex=False)]
+    if hits.empty:
+        # No stop has the whole phrase (e.g. "Syracuse Hancock Airport"): try the words one by one
+        # and keep the stops that match the most words.
+        skip = {"syracuse", "the", "and", "near", "bus", "stop", "street", "avenue"}
+        words = [w for w in name.lower().replace("&", " ").split() if len(w) >= 4 and w not in skip]
+        if words:
+            lower = stops["stop_name"].str.lower()
+            score = sum(lower.str.contains(w, regex=False).astype(int) for w in words)
+            # Every word must match (in any order), so made-up places do not match unrelated stops.
+            hits = stops[score == len(words)] if len(words) >= 2 else stops.iloc[0:0]
     return [
         {"stop_id": r.stop_id, "stop_name": r.stop_name}
         for r in hits.head(limit).itertuples()
@@ -480,6 +490,7 @@ def _endpoint(stop_id, place, address=None):
         label, near = matched, _near_point(lat, lon, WALK_METERS)
         if near.empty:
             raise LookupError(f"No bus stop within {WALK_METERS} m of {matched}.")
+        near = near[near["meters"] <= near["meters"].min() + 150]
     elif place:
         hits = _match_places(place)
         if hits.empty:
@@ -488,6 +499,7 @@ def _endpoint(stop_id, place, address=None):
         label, near = f"{r['name']} ({r['address']})", _near_point(r["lat"], r["lon"], WALK_METERS)
         if near.empty:
             raise LookupError(f"No bus stop within {WALK_METERS} m of {r['name']}.")
+        near = near[near["meters"] <= near["meters"].min() + 150]  # prefer stops right at the place
     else:
         # A stop the user named stays the stop: only stops right beside it count (same corner, other side of the street).
         near = _nearby(stop_id, TRANSFER_METERS)
