@@ -1,39 +1,49 @@
-name,address,category,lat,lon
-Big Mike's Market and More,"3000 James St, Syracuse, NY",Local retail,43.068575,-76.104888
-Mr. Orange Market,"1007 Lancaster Ave, Syracuse, NY",Local retail,43.031889,-76.122488
-European Specialties,"2142 Genesee St, Syracuse, NY",Local retail,43.04545,-76.117577
-Books & Melodies,"2600 James St, Syracuse, NY",Book store,43.068556,-76.109774
-Books End,"2443 James St, Syracuse, NY",Book store,43.068697,-76.112518
-Parthenon Books,"333 S Salina St, Syracuse, NY",Book store,43.047588,-76.152026
-Syracuse Cultural Workers,"400 Lodi St, Syracuse, NY",Book store,43.053602,-76.134826
-H. Grey Supply Co.,"217 S Salina St, Syracuse, NY",Gift shop,43.048864,-76.152029
-Metro Home Style,"689 N Clinton St, Syracuse, NY",Gift shop,43.058707,-76.156677
-Cashel House Ltd,"224 Tompkins St, Syracuse, NY",Gift shop,43.048217,-76.181679
-Mixed Methods,"215 E Water St, Syracuse, NY",Gift shop,43.050652,-76.150267
-Wildflowers Armory,"217 S Salina St, Syracuse, NY",Gift shop,43.048864,-76.152029
-Jr Junction Train and Hobby,"2716 Erie Blvd E, Syracuse, NY",Hobby shop,43.054115,-76.097199
-Yesteryear Antiques & Collectibles,"3539 James St, Syracuse, NY",Hobby shop,43.070173,-76.097456
-Lee Thomas Miniatures,"1816 W Genesee St, Syracuse, NY",Hobby shop,43.050776,-76.19291
-Play the Game Read the Story,"689 N Clinton St, Syracuse, NY",Hobby shop,43.058707,-76.156677
-Syracuse Antiques Exchange,"1629 N Salina St, Syracuse, NY",Antiques,43.06952,-76.164965
-Behind the Iron Gates,"1818 W Genesee St, Syracuse, NY",Antiques,43.050705,-76.193208
-Cuse Express On Burnet,"1302 Burnet Ave, Syracuse, NY",Local retail,43.05409,-76.121348
-Vinomania,"314 Pearl St, Syracuse, NY",Wine shop,43.053353,-76.150092
-Sam's on Wolf,"613 Wolf St, Syracuse, NY",Local retail,43.075123,-76.161472
-Smart City Market,"500 Oakwood Ave, Syracuse, NY",Grocery,43.033717,-76.145462
-Thanos Import Market,"105 Green St, Syracuse, NY",Grocery,43.053579,-76.141713
-Oasis Mediterranean Market,"2646 Erie Blvd E, Syracuse, NY",Grocery,43.053964,-76.09838
-Syracuse Cooperative Market,"618 Kensington Rd, Syracuse, NY",Grocery,43.03186,-76.116413
-Samir's Imported Foods,"811 E Genesee St, Syracuse, NY",Grocery,43.047364,-76.13893
-African & Caribbean Central Market,"710 N Salina St, Syracuse, NY",Grocery,43.060899,-76.153099
-Leader Market,"2574 Erie Blvd E, Syracuse, NY",Grocery,43.053648,-76.10119
-Cluttered Closet,"742 S Beech St, Syracuse, NY",Clothing,43.040216,-76.119747
-Boom Babies,"489 Westcott St, Syracuse, NY",Clothing,43.041675,-76.119199
-Vagabond Clothing,"106 E Jefferson St, Syracuse, NY",Clothing,43.046951,-76.151831
-Sharef's World of Fashion,"622 N State St, Syracuse, NY",Clothing,43.056951,-76.151737
-Skys Da Limit,"1701 W Fayette St, Syracuse, NY",Clothing,43.051809,-76.183577
-Scholars and Champs,"310 S Salina St, Syracuse, NY",Clothing,43.048328,-76.152439
-Mars Jewelry,"2519 James St, Syracuse, NY",Jewelry,43.068842,-76.111405
-Adirondack Furniture,"1015 N State St, Syracuse, NY",Furniture,43.060655,-76.155346
-Percy Jones New & Used Furniture,"387 W Onondaga St, Syracuse, NY",Furniture,43.040978,-76.156623
-Price Rite,"1605 Erie Blvd E, Syracuse, NY",Grocery,43.049936,-76.122282
+"name","address","category","lat","lon"
+"Big Mike's Market and More","3000 James St, Syracuse, NY","Local retail","43.068575","-76.104888"
+"Mr. Orange Market","1007 Lancaster Ave, Syracuse, NY","Local retail","43.031889","-76.122488"
+"European Specialties","2142 Genesee St, Syracuse, NY","Local retail","43.04545","-76.117577"
+"Books & Melodies","2600 James St, Syracuse, NY","Book store","43.068556","-76.109774"
+"Books End","2443 James St, Syracuse, NY","Book store","43.068697","-76.112518"
+"Parthenon Books","333 S Salina St, Syracuse, NY","Book store","43.047588","-76.152026"
+"Syracuse Cultural Workers","400 Lodi St, Syracuse, NY","Book store","43.053602","-76.134826"
+"H. Grey Supply Co.","217 S Salina St, Syracuse, NY","Gift shop","43.048864","-76.152029"
+"Metro Home Style","689 N Clinton St, Syracuse, NY","Gift shop","43.058707","-76.156677"
+"Cashel House Ltd","224 Tompkins St, Syracuse, NY","Gift shop","43.048217","-76.181679"
+"Mixed Methods","215 E Water St, Syracuse, NY","Gift shop","43.050652","-76.150267"
+"Wildflowers Armory","217 S Salina St, Syracuse, NY","Gift shop","43.048864","-76.152029"
+"Jr Junction Train and Hobby","2716 Erie Blvd E, Syracuse, NY","Hobby shop","43.054115","-76.097199"
+"Yesteryear Antiques & Collectibles","3539 James St, Syracuse, NY","Hobby shop","43.070173","-76.097456"
+"Lee Thomas Miniatures","1816 W Genesee St, Syracuse, NY","Hobby shop","43.050776","-76.19291"
+"Play the Game Read the Story","689 N Clinton St, Syracuse, NY","Hobby shop","43.058707","-76.156677"
+"Syracuse Antiques Exchange","1629 N Salina St, Syracuse, NY","Antiques","43.06952","-76.164965"
+"Behind the Iron Gates","1818 W Genesee St, Syracuse, NY","Antiques","43.050705","-76.193208"
+"Cuse Express On Burnet","1302 Burnet Ave, Syracuse, NY","Local retail","43.05409","-76.121348"
+"Vinomania","314 Pearl St, Syracuse, NY","Wine shop","43.053353","-76.150092"
+"Sam's on Wolf","613 Wolf St, Syracuse, NY","Local retail","43.075123","-76.161472"
+"Smart City Market","500 Oakwood Ave, Syracuse, NY","Grocery","43.033717","-76.145462"
+"Thanos Import Market","105 Green St, Syracuse, NY","Grocery","43.053579","-76.141713"
+"Oasis Mediterranean Market","2646 Erie Blvd E, Syracuse, NY","Grocery","43.053964","-76.09838"
+"Syracuse Cooperative Market","618 Kensington Rd, Syracuse, NY","Grocery","43.03186","-76.116413"
+"Samir's Imported Foods","811 E Genesee St, Syracuse, NY","Grocery","43.047364","-76.13893"
+"African & Caribbean Central Market","710 N Salina St, Syracuse, NY","Grocery","43.060899","-76.153099"
+"Leader Market","2574 Erie Blvd E, Syracuse, NY","Grocery","43.053648","-76.10119"
+"Cluttered Closet","742 S Beech St, Syracuse, NY","Clothing","43.040216","-76.119747"
+"Boom Babies","489 Westcott St, Syracuse, NY","Clothing","43.041675","-76.119199"
+"Vagabond Clothing","106 E Jefferson St, Syracuse, NY","Clothing","43.046951","-76.151831"
+"Sharef's World of Fashion","622 N State St, Syracuse, NY","Clothing","43.056951","-76.151737"
+"Skys Da Limit","1701 W Fayette St, Syracuse, NY","Clothing","43.051809","-76.183577"
+"Scholars and Champs","310 S Salina St, Syracuse, NY","Clothing","43.048328","-76.152439"
+"Mars Jewelry","2519 James St, Syracuse, NY","Jewelry","43.068842","-76.111405"
+"Adirondack Furniture","1015 N State St, Syracuse, NY","Furniture","43.060655","-76.155346"
+"Percy Jones New & Used Furniture","387 W Onondaga St, Syracuse, NY","Furniture","43.040978","-76.156623"
+"Price Rite","1605 Erie Blvd E, Syracuse, NY","Grocery","43.049936","-76.122282"
+"Destiny USA","Centro stop: Destiny USA (stop 7755)","Mall","43.071038","-76.172034"
+"Hancock Airport","Centro stop: Hancock Airport - Arrivals A Circle (stop 18322)","Airport","43.11229","-76.11212"
+"Wegmans (E Genesee St)","Centro stop: Wegmans - E Genesee (stop 7831)","Grocery","43.033018","-76.052364"
+"Walmart (East Syracuse)","Centro stop: Walmart - East Syracuse (stop 7888)","Grocery","43.061382","-76.060035"
+"Aldi (Milton Ave)","Centro stop: Aldi Milton Ave (stop 18026)","Grocery","43.05232","-76.262847"
+"Tops (Nottingham Rd)","Centro stop: Tops on Nottingham Rd (stop 12711)","Grocery","43.021624","-76.110151"
+"North Country Mall","Centro stop: North Country Mall (stop 3767)","Mall","43.305534","-76.152776"
+"Upstate Hospital at Community General","Centro stop: Upstate Hospital at Community General (stop 3710)","Hospital","43.00776","-76.167872"
+"Van Duyn Hospital","Centro stop: Van Duyn Hospital (stop 7736)","Hospital","43.008886","-76.163875"
+"Centro Transit Hub","Downtown Syracuse, Centro stop bays (e.g. stop 17640)","Transit hub","43.043404","-76.15138"
