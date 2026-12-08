@@ -58,6 +58,34 @@ The app limits each session to 25 questions to control cost.
 
 ## Testing and results
 
+Run from the repo root:
+
+    python tests/test_bushelper.py           # offline tests, no API key needed
+    python tests/test_bushelper.py --live    # asks 6 questions to the helper and to a plain chatbot (needs OPENAI_API_KEY)
+
+**Offline tests (7 of 7 pass):** feed coverage, stop search (including a made-up place), places (Hinds Hall, Price Rite), next departures, and the trip planner.
+
+**Live comparison (6 questions, scored by hand from 1 to 5, where 5 is best; scores are in `tests/live_results.csv`):**
+
+| Question | Helper | Plain chatbot |
+|---|---|---|
+| How do I get to Destiny USA? | 1 | 4 |
+| Which bus goes to the airport? | 3 | 2 |
+| How do I get to Hinds Hall? | 1 | 2 |
+| How do I get to Price Rite? | 1 | 1 |
+| How much is the fare with my student ID? | 5 | 1 |
+| When is the next bus from Marshall Street? | 3 | 1 |
+| **Average** | **2.3** | **1.8** |
+
+What we saw:
+- The helper did best on the fare question (5), which it answered from our notes.
+- On the airport and Marshall Street questions it used real schedule data, with some extra stops mixed into the airport answer.
+- On three place questions (Destiny USA, Hinds Hall, Price Rite) it asked for the starting location first, so it scored low.
+- The plain chatbot gave generic directions for Destiny USA but used none of our data, and otherwise asked for more information.
+
+**Limits:** this is a small test (6 questions) with a subjective 1 to 5 scale, so it supports the design but is not a full benchmark.
+
+**Chunking experiment (Colab, `tests/rag_experiment.ipynb`):** 60-word chunks with a 15-word overlap, top 3 chunks. The right chunk was in the top 3 for 4 of 4 test questions, at about 320 tokens per question.
 ## Limits and next steps
 - Schedule only, with no live bus positions.
 - Walking distance is straight-line, and trips allow one transfer at most.
