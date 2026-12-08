@@ -1,0 +1,55 @@
+question,helper_answer,tools_used,plain_chatbot_answer,score_helper,score_plain
+How do I get to Destiny USA?,"What's your current location? (a street address, an intersection, or a place name all work)",,"To get to Destiny USA, a large shopping and entertainment complex located in Syracuse, New York, you can follow these general directions depending on your starting point:
+
+1. **By Car**: 
+   - If you're coming from the New York State Thruway (I-90), take exit 36 (Syracuse/Route 81). Follow signs for I-81 North.
+   - Take exit 24 (North Genesee St).
+   - Follow the signs for Destiny USA, which is located at 9090 Destiny USA Dr, Syracuse, NY 13204.
+
+2. **By Public Transportation**: 
+   - If you're using public transit, check the local bus schedules (CNY Centro) for routes that go to Destiny USA. You might have to transfer depending on your location.
+
+3. **By Plane**: 
+   - The nearest airport is Syracuse Hancock International Airport (SYR). From the airport, you can rent a car, take a taxi, or use rideshare services to reach Destiny USA.
+
+Make sure to check current road conditions or any public transport schedules for the most accurate travel information.",,
+Which bus goes to the airport?,"Here are the buses that go to the airport:
+
+1. **Airport Plaza Park-N-Ride Rt 11** (Stop ID: 7881)
+   - Routes serving this stop:
+     - Sy 84 Mattydale (12 days of service in the next 14 days)
+     - Sy 88 North Syracuse - Central Square (10 days of service in the next 14 days)
+
+2. **Tops Airport Plaza** (Stop ID: 13262)
+   - Routes serving this stop:
+     - Sy 92 Tops Shoppers (2 days of service in the next 14 days, next service on Tuesday 2026-12-08)
+
+3. **Route 11 & Onondaga Flight School Airport** (Stop ID: 17900)
+   - Routes serving this stop:
+     - Sy 88 North Syracuse - Central Square (10 days of service in the next 14 days)
+
+4. **Hancock Airport - Arrivals A Circle** (Stop ID: 18322)
+   - Routes serving this stop:
+     - Sy 84 Mattydale (12 days of service in the next 14 days)
+
+This information comes from the bus route data. Let me know if you need more details!","find_stops, routes_at_stop, routes_at_stop, routes_at_stop, routes_at_stop","To provide you with accurate information about buses to the airport, I need to know which airport you are referring to and your current location or the city you are in. Could you please provide those details?",,
+How do I get to Hinds Hall?,What's your current location?,,"To help you find your way to Hinds Hall, I need to know your starting location or the campus or city you are inquiring about, as there may be multiple Hinds Halls in different places. Please provide more details, and I will assist you accordingly!",,
+How do I get to Price Rite?,What's your current location?,,"To provide you with the best directions to Price Rite, I need to know your current location or the specific address you are starting from. Additionally, if you have a preferred method of transportation (walking, driving, public transit), please let me know.",,
+How much is the fare with my student ID?,"With your Syracuse University student ID, you can ride regular Centro buses for free whenever your trip starts and ends inside the campus Fare Free Zone on specific routes. 
+
+If your destination is outside the designated Fare Free Zone, a local fare of $1.00 applies. You will need to show your valid SU ID to the driver when getting on and state your destination.
+
+For more details on fares and passes, please check centro.org or contact Centro directly.",,"To provide you with the most accurate information regarding fare discounts with a student ID, I would need to know the specific service or transportation provider you're referring to (e.g., a bus service, train line, airline, etc.). Fare policies can vary significantly between different companies, and some may offer specific discounts for students. Please provide more details so I can assist you better!",,
+When is the next bus from Marshall Street?,"Here are the next bus departures from the stops near Marshall Street:
+
+1. **From S Crouse Ave & Marshall St (Stop ID: 8259)**:
+   - **7:26 PM** - Bus route **Sy 40** with trip label ""340 SU - Drumlins to Hub""
+   - **8:48 PM** - Bus route **Sy 40** with trip label ""240 SU - Nob Hill to Hub""
+   - **10:08 PM** - Bus route **Sy 40** with trip label ""240 SU - Nob Hill to Hub""
+   - **11:28 PM** - Bus route **Sy 40** with trip label ""240 SU - Nob Hill to Hub""
+   - **12:38 AM (after midnight)** - Bus route **Sy 40** with trip label ""240 SU - Nob Hill to Hub""
+
+2. **From University Ave & Marshall St (Stop ID: 12709)**:
+   - **7:57 PM** - Bus route **SU443** with trip label ""443 Connective Corridor to South Campus""
+
+These times are scheduled and not live arrivals, from the Centro schedule file.","find_stops, find_stops, next_departures, next_departures","I don’t have access to real-time transit information or schedules. To find the next bus from Marshall Street, I recommend checking a local transit authority's website, using a transit app, or contacting the local bus service for the most accurate and up-to-date information. If you let me know which city or transit service you are inquiring about, I might be able to point you in the right direction!",,
